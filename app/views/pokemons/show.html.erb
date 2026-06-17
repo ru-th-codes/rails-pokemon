@@ -1,0 +1,20 @@
+<h1><%= @pokemon.name %></h1>
+
+<p>Type: <%= @pokemon.element_type %></p>
+
+<% if @pokemon.photo.attached? %>
+  <%= cl_image_tag @pokemon.photo.key, height: 300 %>
+<% end %>
+
+<h2>Catch this Pokemon!</h2>
+
+<%= simple_form_for [@pokemon, @pokeball] do |f| %>
+  <%= f.association :trainer %>
+  <%= f.input :location %>
+  <%= f.input :caught_on, as: :date %>
+  <%= f.submit "Catch Pokemon" %>
+<% end %>
+
+<p>
+  <%= link_to "Back to Pokedex", pokemons_path %>
+</p>

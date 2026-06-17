@@ -1,0 +1,25 @@
+<h1><%= @trainer.name %></h1>
+
+<p>Age: <%= @trainer.age %></p>
+
+<% if @trainer.photo.attached? %>
+  <%= cl_image_tag @trainer.photo.key, height: 250 %>
+<% end %>
+
+<h2>Pokemon Caught</h2>
+
+<% @trainer.pokemons.each do |pokemon| %>
+  <div>
+    <h3><%= pokemon.name %></h3>
+
+    <p><%= pokemon.element_type %></p>
+
+    <% if pokemon.photo.attached? %>
+      <%= cl_image_tag pokemon.photo.key, height: 120 %>
+    <% end %>
+  </div>
+<% end %>
+
+<p>
+  <%= link_to "Back to Trainers", trainers_path %>
+</p>

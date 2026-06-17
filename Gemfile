@@ -71,3 +71,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "cloudinary", "~> 2.4"
+
+gem "test", "~> 1.0", group: :development

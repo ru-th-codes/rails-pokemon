@@ -1,0 +1,14 @@
+<%= link_to "View Trainers", trainers_path %>
+
+<h1>Pokedex</h1>
+
+<% @pokemons.each do |pokemon| %>
+  <div>
+    <h3><%= link_to pokemon.name, pokemon_path(pokemon) %></h3>
+    <p><%= pokemon.element_type %></p>
+
+    <% if pokemon.photo.attached? %>
+      <%= cl_image_tag pokemon.photo.key, height: 150 %>
+    <% end %>
+  </div>
+<% end %>

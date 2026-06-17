@@ -1,0 +1,15 @@
+<h1>All Trainers</h1>
+
+<% @trainers.each do |trainer| %>
+  <div>
+    <h3>
+      <%= link_to trainer.name, trainer_path(trainer) %>
+    </h3>
+
+    <p>Age: <%= trainer.age %></p>
+
+    <% if trainer.photo.attached? %>
+      <%= cl_image_tag trainer.photo.key, height: 150 %>
+    <% end %>
+  </div>
+<% end %>

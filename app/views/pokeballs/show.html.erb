@@ -1,0 +1,14 @@
+<h2>Catch this Pokemon!</h2>
+
+<%= simple_form_for [@pokemon, @pokeball] do |f| %>
+
+  <%= f.association :trainer %>
+
+  <%= f.input :location %>
+
+  <%= f.input :caught_on,
+              as: :date %>
+
+  <%= f.submit "Catch Pokemon" %>
+
+<% end %>
